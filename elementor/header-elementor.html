@@ -1,0 +1,90 @@
+<!-- ==========================================================================
+     KAYA CHAT - HEADER COMPONENT FOR ELEMENTOR THEME BUILDER (HTML WIDGET)
+     Paste directly into an Elementor HTML Code Widget in your Header Template.
+     ========================================================================== -->
+<header class="kaya-header-wrapper" role="banner">
+    <nav class="kaya-navbar" id="kayaNavbar" aria-label="Main Navigation">
+      <!-- Logo Branding -->
+      <a href="/#hero" class="nav-brand" aria-label="Kaya Chat Home">
+        <img src="http://kayachatapp.com/wp-content/uploads/2026/11/logo-kaya.webp" onerror="this.onerror=null; this.src='asset/logo kaya.webp';" alt="Kaya Chat Logo" width="40" height="40" class="nav-brand-logo">
+        <span class="nav-brand-text">Kaya Chat</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <div class="nav-menu" role="menubar">
+        <a href="/#hero" class="nav-link" role="menuitem">Home</a>
+        <a href="/#host-tutorial" class="nav-link" role="menuitem">Host</a>
+        <a href="/#agent-tutorial" class="nav-link" role="menuitem">Agent</a>
+        <a href="/#earnings-withdraw" class="nav-link" role="menuitem">Withdraw</a>
+        <a href="/#footer" class="nav-link" role="menuitem">Contact</a>
+      </div>
+
+      <!-- Header Action CTA -->
+      <div class="nav-cta">
+        <a href="https://h5.kayachat.live/invateshare?parent_id=10244362" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" aria-label="Download Kaya Chat App">
+          <span>Download Kaya Chat</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Toggle Button -->
+      <button type="button" class="nav-toggle-btn" id="navToggleBtn" aria-expanded="false" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+      <a href="/#hero" class="nav-link">Home</a>
+      <a href="/#host-tutorial" class="nav-link">Host</a>
+      <a href="/#agent-tutorial" class="nav-link">Agent</a>
+      <a href="/#earnings-withdraw" class="nav-link">Withdraw</a>
+      <a href="/#footer" class="nav-link">Contact</a>
+      <a href="https://h5.kayachat.live/invateshare?parent_id=10244362" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        <span>Download Kaya Chat</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Internal JavaScript (Strictly inside body, no external .js) -->
+  <script>
+    (function () {
+      const navbar = document.getElementById('kayaNavbar');
+      const toggleBtn = document.getElementById('navToggleBtn');
+      const drawer = document.getElementById('mobileNavDrawer');
+
+      // Scroll background glass elevation
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 30) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      // Mobile Menu Toggle
+      if (toggleBtn && drawer) {
+        toggleBtn.addEventListener('click', function () {
+          const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+          toggleBtn.setAttribute('aria-expanded', !isExpanded);
+          toggleBtn.classList.toggle('active');
+          drawer.classList.toggle('active');
+          drawer.setAttribute('aria-hidden', isExpanded ? 'true' : 'false');
+        });
+
+        // Close mobile drawer when clicking links
+        const drawerLinks = drawer.querySelectorAll('a');
+        drawerLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            toggleBtn.classList.remove('active');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            drawer.classList.remove('active');
+            drawer.setAttribute('aria-hidden', 'true');
+          });
+        });
+      }
+    })();
+  </script>
